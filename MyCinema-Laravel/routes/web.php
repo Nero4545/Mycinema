@@ -1,12 +1,17 @@
 <?php
 
-use App\Models\Movie;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\MovieController;
 use Illuminate\Support\Facades\Route;
 
-// Part 1: no pages yet — this route just proves the database and models work.
-// Open http://localhost:8000 to see the seeded movies with their upcoming screenings.
-Route::get('/', function () {
-    return Movie::withCount(['screenings as upcoming_screenings' => fn ($q) => $q->upcoming()])
-        ->orderBy('title')
-        ->get(['id', 'title', 'genre', 'duration']);
-})->name('home');
+// ── Public ───────────────────────────────────────────────
+Route::get('/', [MovieController::class, 'index'])->name('home');
+Route::get('/movies/{movie}', [MovieController::class, 'show'])->name('movies.show');
+
+Route::get('/screenings/{screening}/book', [BookingController::class, 'create'])->name('bookings.create');
+Route::post('/screenings/{screening}/book', [BookingController::class, 'store'])
+    ->middleware('throttle:20,1')
+    ->name('bookings.store');
+Route::get('/bookings/{booking}/confirmed', [BookingController::class, 'confirmed'])
+    ->middleware('signed')
+    ->name('bookings.confirmed');

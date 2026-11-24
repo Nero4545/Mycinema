@@ -1,0 +1,44 @@
+/* Shared bits for every public page (loaded after the page-specific CSS). */
+:root {
+    --orange: #ff6f00;
+    --orange-dim: #cc5800;
+    --bg: #0e0e0e;
+    --surface: #171717;
+    --border: #262626;
+    --text: #f0f0f0;
+    --muted: #777;
+}
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', Arial, sans-serif; }
+
+/* Flash messages */
+.flash { border-radius: 8px; padding: 12px 16px; font-size: .9rem; margin-bottom: 8px; }
+.flash--ok    { background: rgba(76,175,80,.12); border: 1px solid rgba(76,175,80,.35); color: #7bd17f; }
+.flash--error { background: rgba(231,76,60,.12); border: 1px solid rgba(231,76,60,.35); color: #ff8a7d; }
+
+/* Footer (same look on every page) */
+.site-footer { background: #111; border-top: 1px solid var(--border); padding: 22px; text-align: center; margin-top: 60px; color: var(--muted); font-size: .84rem; }
+.site-footer p { margin: 0; }
+
+/* Logout button inside the dropdown looks like a link */
+.site-nav form .dropdown-item { width: 100%; text-align: left; background: none; border: 0; }
+
+/* Auth pages */
+.auth-card { max-width: 420px; margin: 60px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
+.auth-card h1 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; color: var(--orange); font-size: 2.2rem; text-align: center; margin-bottom: 24px; }
+.auth-card .form-label { color: #aaa; font-size: .85rem; }
+.auth-card .form-control, .auth-card .form-check-input { background: #111; border: 1px solid var(--border); color: var(--text); }
+.auth-card .form-control:focus { background: #111; color: var(--text); border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,111,0,.15); }
+.auth-card .btn-auth { width: 100%; background: var(--orange); color: #fff; border: 0; border-radius: 8px; padding: 11px; font-weight: 600; }
+.auth-card .btn-auth:hover { background: var(--orange-dim); }
+.auth-card .auth-switch { text-align: center; margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
+.auth-card a { color: var(--orange); }
+
+/* Field errors in dark forms */
+.invalid-feedback { color: #ff8a7d; }
+.form-control.is-invalid { border-color: #e74c3c !important; }
+
+/* My bookings: cancel button */
+.btn-cancel-booking { background: transparent; color: #e74c3c; border: 1px solid rgba(231,76,60,.4); border-radius: 6px; padding: 5px 12px; font-size: .78rem; font-weight: 600; }
+.btn-cancel-booking:hover { background: rgba(231,76,60,.12); }
+.tag-cancelled { background: rgba(231,76,60,.15); color: #e74c3c; font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+.booking-card.cancelled { opacity: .55; }
