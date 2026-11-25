@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap');
 
 :root {
-    --orange:     #ff6f00;
-    --orange-dim: #cc5800;
+    --accent:     #2f80ed;
+    --accent-dim: #1c64c8;
     --bg:         #0e0e0e;
     --surface:    #171717;
     --surface2:   #1f1f1f;
@@ -35,7 +35,7 @@ body {
     object-fit: cover;
     object-position: center top;
     border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(255,111,0,.35);
+    box-shadow: 0 8px 32px rgba(47,128,237,.35);
     flex-shrink: 0;
 }
 
@@ -55,8 +55,8 @@ body {
 
 .movie-details .movie-genre {
     display: inline-block;
-    background: rgba(255,111,0,.12);
-    color: var(--orange);
+    background: rgba(47,128,237,.12);
+    color: var(--accent);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -128,8 +128,8 @@ body {
 }
 
 .session-card:hover {
-    border-color: var(--orange);
-    box-shadow: 0 4px 20px rgba(255,111,0,.15);
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(47,128,237,.15);
     transform: translateX(4px);
 }
 
@@ -137,7 +137,7 @@ body {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 1.4rem;
     letter-spacing: 1px;
-    color: var(--orange);
+    color: var(--accent);
 }
 
 .session-card .session-info {
@@ -159,8 +159,8 @@ body {
 }
 
 /* ── Buttons ── */
-.btn-orange {
-    background: var(--orange) !important;
+.btn-accent {
+    background: var(--accent) !important;
     color: #fff !important;
     border: none !important;
     font-weight: 600 !important;
@@ -170,8 +170,8 @@ body {
     text-decoration: none;
     display: inline-block;
 }
-.btn-orange:hover {
-    background: var(--orange-dim) !important;
+.btn-accent:hover {
+    background: var(--accent-dim) !important;
     color: #fff !important;
     transform: scale(1.03) !important;
 }
@@ -187,7 +187,7 @@ body {
     transition: color .2s;
     margin-bottom: 8px;
 }
-.btn-back:hover { color: var(--orange); }
+.btn-back:hover { color: var(--accent); }
 
 /* ── Footer ── */
 footer {

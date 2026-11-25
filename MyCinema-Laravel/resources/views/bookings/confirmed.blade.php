@@ -31,9 +31,9 @@
             </div>
         </div>
 
-        <a href="{{ route('home') }}" class="btn-orange">← Back to Movies</a>
+        <a href="{{ route('home') }}" class="btn-accent">← Back to Movies</a>
         @if (auth()->check() && Route::has('my-bookings'))
-            <a href="{{ route('my-bookings') }}" class="btn-orange" style="margin-left:8px">My Bookings</a>
+            <a href="{{ route('my-bookings') }}" class="btn-accent" style="margin-left:8px">My Bookings</a>
         @endif
     </div>
 </div>

@@ -10,7 +10,7 @@
   <table width="560" cellpadding="0" cellspacing="0" style="background:#1a1a2e;border-radius:12px;overflow:hidden">
 
     <tr>
-      <td style="background:linear-gradient(135deg,#e07b39,#c0392b);padding:28px 32px;text-align:center">
+      <td style="background:linear-gradient(135deg,#2f80ed,#1c4fa3);padding:28px 32px;text-align:center">
         <div style="font-size:44px;line-height:1">🎟️</div>
         <h1 style="color:#fff;margin:10px 0 4px;font-size:26px;letter-spacing:2px">BOOKING CONFIRMED</h1>
         <p style="color:rgba(255,255,255,.75);margin:0;font-size:13px;letter-spacing:1px">{{ strtoupper(config('app.name')) }} · BOOKING #{{ $booking->id }}</p>
@@ -23,10 +23,10 @@
           <tr>
             <td width="130" valign="top" style="padding-right:20px">
               <img src="{{ $s->movie->poster_url }}" alt="Movie poster" width="120"
-                   style="display:block;width:120px;max-width:120px;height:auto;border:2px solid #e07b39">
+                   style="display:block;width:120px;max-width:120px;height:auto;border:2px solid #2f80ed">
             </td>
             <td valign="top">
-              <h2 style="color:#e07b39;margin:0 0 16px;font-size:19px">{{ $s->movie->title }}</h2>
+              <h2 style="color:#2f80ed;margin:0 0 16px;font-size:19px">{{ $s->movie->title }}</h2>
               <table cellpadding="0" cellspacing="0">
                 <tr><td style="color:#888;font-size:13px;padding:0 12px 10px 0">📅 Date &amp; Time</td><td style="color:#fff;font-size:13px;padding-bottom:10px">{{ $s->starts_at->format('d M Y, H:i') }}</td></tr>
                 <tr><td style="color:#888;font-size:13px;padding:0 12px 10px 0">🏛 Hall</td><td style="color:#fff;font-size:13px;padding-bottom:10px">{{ $s->hall->name }}</td></tr>
@@ -68,11 +68,11 @@
             <td valign="middle">
               <div style="background:#111827;border-radius:8px;padding:16px 20px">
                 <div style="color:#888;font-size:12px;letter-spacing:1px;margin-bottom:4px">TOTAL PAID</div>
-                <div style="color:#e07b39;font-size:28px;font-weight:bold">{{ number_format($booking->total_price, 2) }} €</div>
+                <div style="color:#2f80ed;font-size:28px;font-weight:bold">{{ number_format($booking->total_price, 2) }} €</div>
               </div>
             </td>
             <td align="right" valign="middle">
-              <img src="{{ $qrUrl }}" alt="QR code" style="width:130px;height:130px;border-radius:8px;border:3px solid #e07b39;display:block;margin:0 auto">
+              <img src="{{ $qrUrl }}" alt="QR code" style="width:130px;height:130px;border-radius:8px;border:3px solid #2f80ed;display:block;margin:0 auto">
               <div style="color:#666;font-size:11px;margin-top:6px;letter-spacing:1px;text-align:center">SCAN AT ENTRANCE</div>
             </td>
           </tr>

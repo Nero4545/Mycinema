@@ -46,7 +46,7 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:20px">
                     <span class="session-price">{{ number_format($screening->price, 2) }} €</span>
-                    <a href="{{ route('bookings.create', $screening) }}" class="btn-orange">Book</a>
+                    <a href="{{ route('bookings.create', $screening) }}" class="btn-accent">Book</a>
                 </div>
             </div>
         @empty

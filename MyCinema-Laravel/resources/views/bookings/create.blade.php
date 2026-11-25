@@ -8,8 +8,8 @@
 
 @section('content')
 <div class="container booking-container py-5">
-    <a href="{{ route('movies.show', $screening->movie) }}" class="btn btn-warning mb-4">← Back</a>
-    <h1 class="text-orange mb-1">Select Seats</h1>
+    <a href="{{ route('movies.show', $screening->movie) }}" class="btn btn-accent mb-4">← Back</a>
+    <h1 class="text-accent mb-1">Select Seats</h1>
 
     <div class="summary-box mb-4">
         <h4>{{ $screening->movie->title }}</h4>
@@ -27,7 +27,7 @@
             <div class="d-flex flex-wrap gap-3 mb-3" style="font-size:.85rem">
                 <span><span class="legend-box" style="background:#2a2a3e"></span>Standard</span>
                 <span><span class="legend-box" style="background:#3a2a50"></span>Premium</span>
-                <span><span class="legend-box" style="background:#ff6f00"></span>Selected</span>
+                <span><span class="legend-box" style="background:#2f80ed"></span>Selected</span>
                 <span><span class="legend-box" style="background:#1a1a1a;border:1px solid #333"></span>Taken</span>
             </div>
             <div class="screen">SCREEN</div>
@@ -45,7 +45,7 @@
                 </div>
                 <div class="d-flex justify-content-between mb-4">
                     <strong>Total:</strong>
-                    <strong id="total-price" style="color:#ff6f00">0.00 €</strong>
+                    <strong id="total-price" style="color:#2f80ed">0.00 €</strong>
                 </div>
 
                 <form action="{{ route('bookings.store', $screening) }}" method="POST" id="booking-form">
@@ -76,11 +76,11 @@
                             <div class="form-text">Minimum 6 characters.</div>
                         </div>
                         @if (Route::has('login'))
-                            <p style="font-size:.8rem;color:var(--muted)">Already have an account? <a href="{{ route('login') }}" style="color:#ff6f00">Log in</a></p>
+                            <p style="font-size:.8rem;color:var(--muted)">Already have an account? <a href="{{ route('login') }}" style="color:#2f80ed">Log in</a></p>
                         @endif
                     @endguest
 
-                    <button type="submit" id="submit-btn" class="btn btn-orange w-100" disabled>
+                    <button type="submit" id="submit-btn" class="btn btn-accent w-100" disabled>
                         Proceed to payment (0)
                     </button>
                 </form>

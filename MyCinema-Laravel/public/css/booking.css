@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap');
 
 :root {
-    --orange:     #ff6f00;
-    --orange-dim: #cc5800;
+    --accent:     #2f80ed;
+    --accent-dim: #1c64c8;
     --bg:         #0e0e0e;
     --surface:    #171717;
     --surface2:   #1f1f1f;
@@ -21,7 +21,7 @@ body {
 }
 
 /* ── Page title ── */
-.text-orange {
+.text-accent {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 2.2rem;
     letter-spacing: 2px;
@@ -87,16 +87,16 @@ body {
 }
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--orange) !important;
-    box-shadow: 0 0 0 3px rgba(255,111,0,.15) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(47,128,237,.15) !important;
     outline: none !important;
 }
 .form-control::placeholder { color: #444 !important; }
 .form-text { color: var(--muted) !important; font-size: 0.78rem !important; }
 
 /* ── Buttons ── */
-.btn-orange {
-    background: var(--orange) !important;
+.btn-accent {
+    background: var(--accent) !important;
     color: #fff !important;
     border: none !important;
     font-weight: 700 !important;
@@ -106,12 +106,12 @@ body {
     letter-spacing: .3px !important;
     transition: background .2s, transform .15s !important;
 }
-.btn-orange:hover {
-    background: var(--orange-dim) !important;
+.btn-accent:hover {
+    background: var(--accent-dim) !important;
     color: #fff !important;
     transform: scale(1.02) !important;
 }
-.btn-orange:disabled {
+.btn-accent:disabled {
     background: #333 !important;
     color: #666 !important;
     cursor: not-allowed !important;
@@ -164,7 +164,7 @@ body {
 .seat.std      { background: #2a2a3e; color: #8888aa; }
 .seat.prm      { background: #3a2a50; color: #c9a0ff; }
 .seat.taken    { background: #1a1a1a; color: #333; cursor: not-allowed; }
-.seat.sel-std  { background: var(--orange); color: #fff; }
+.seat.sel-std  { background: var(--accent); color: #fff; }
 .seat.sel-prm  { background: #9b59b6; color: #fff; }
 
 /* ── Legend ── */

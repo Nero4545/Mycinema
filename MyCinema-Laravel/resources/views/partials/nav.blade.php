@@ -20,7 +20,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
                            href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=ff6f00&color=fff&rounded=true&size=64"
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=2f80ed&color=fff&rounded=true&size=64"
                                  width="32" height="32" class="avatar-ring" alt="">
                             <span>{{ auth()->user()->name }}</span>
                         </a>
