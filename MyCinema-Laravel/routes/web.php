@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BookingController;
@@ -31,4 +32,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/my-bookings', [MyBookingsController::class, 'index'])->name('my-bookings');
     Route::patch('/my-bookings/{booking}/cancel', [MyBookingsController::class, 'cancel'])->name('my-bookings.cancel');
+});
+
+// ── Admin ────────────────────────────────────────────────
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/schedule', [Admin\DashboardController::class, 'schedule'])->name('schedule');
+
+    Route::resource('movies', Admin\MovieController::class)->except(['create', 'show']);
+    Route::resource('screenings', Admin\ScreeningController::class)->except(['create', 'show']);
+
+    Route::get('/bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');
+    Route::delete('/bookings/{booking}', [Admin\BookingController::class, 'destroy'])->name('bookings.destroy');
 });
