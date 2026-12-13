@@ -31,28 +31,31 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Hall 2', 'total_rows' => 10, 'seats_per_row' => 15],
         ])->map(fn ($h) => Hall::create($h));
 
-        // Same films as the original project; posters live in public/images/posters.
+        // New films (plus one classic). Posters live in public/images/posters/<slug>.jpg;
+        // if a poster file is missing, the placeholder image is shown instead.
         $movies = collect([
-            [1, 'Fast & Furious 10', 'Dom Toretto and his family face their most lethal opponent yet.', 'Action', 145, '2023-05-19', 'jpg'],
-            [2, 'Barbie', 'Comedy about the life of Barbie in the real world.', 'Comedy', 114, '2023-07-21', 'jpg'],
-            [3, 'Dune: Part Two', 'Epic sci-fi continuation of the Dune saga.', 'Sci-Fi', 166, '2024-03-01', 'jpg'],
-            [4, 'Star Wars: Episode II - Attack of the Clones', 'A forbidden romance and a secret clone army.', 'Action, Sci-Fi', 142, '2002-05-16', 'jpg'],
-            [5, 'Star Wars: Episode I - The Phantom Menace', 'Two Jedi escape a hostile blockade.', 'Sci-Fi', 136, '1999-05-19', 'jpg'],
-            [6, 'Star Wars: Episode III - Revenge of the Sith', 'The Clone Wars near their end as a new threat emerges.', 'Action, Sci-Fi', 140, '2005-05-19', 'jpg'],
-            [7, 'Star Wars: Episode V - The Empire Strikes Back', 'Luke trains with Yoda while the Empire hunts his friends.', 'Action, Sci-Fi', 124, '1980-05-21', 'webp'],
-            [8, 'A House of Dynamite', 'A single missile launch starts a race to find out who is responsible.', 'Thriller', 112, '2025-10-24', 'jpg'],
-            [9, 'Алиса в Стране чудес', '15-летняя Алиса попадает в Страну чудес, где солнце всегда в зените и нет времени.', 'Fantasy', 108, '2010-03-05', 'webp'],
-            [10, 'Borat', 'Kazakh TV reporter Borat is sent to the United States to report on the greatest country in the world.', 'Comedy', 84, '2006-11-03', 'avif'],
-            [11, 'The Hangover', 'Three buddies wake up after a bachelor party in Las Vegas with no memory of the night and the groom missing.', 'Comedy', 100, '2009-06-05', 'jpg'],
-            [12, "You Don't Mess with the Zohan", 'An Israeli commando fakes his death to become a hair stylist in New York.', 'Comedy, Action', 113, '2008-06-06', 'webp'],
-        ])->map(fn ($m) => Movie::create([
-            'title' => $m[1],
-            'description' => $m[2],
-            'genre' => $m[3],
-            'duration' => $m[4],
-            'release_date' => $m[5],
-            'poster' => "images/posters/{$m[0]}.{$m[6]}",
-        ]));
+            ['avengers-doomsday', 'Avengers: Doomsday', 'The Avengers reunite to stop Doctor Doom before he tears the multiverse apart.', 'Action, Sci-Fi', 149, '2026-12-18'],
+            ['dune-part-three', 'Dune: Part Three', 'Years after taking the throne, Emperor Paul Atreides has to live with the holy war he started.', 'Sci-Fi', 151, '2026-12-18'],
+            ['spider-man-brand-new-day', 'Spider-Man: Brand New Day', 'Peter Parker keeps protecting a New York that no longer remembers who he is.', 'Action', 144, '2026-07-31'],
+            ['the-odyssey', 'The Odyssey', 'After the Trojan War, Odysseus spends years fighting monsters and gods on his way home.', 'Adventure, Fantasy', 172, '2026-07-17'],
+            ['hunger-games-sunrise-on-the-reaping', 'The Hunger Games: Sunrise on the Reaping', 'Twenty-four years before Katniss, young Haymitch Abernathy is sent into the 50th Hunger Games.', 'Action, Sci-Fi', 158, '2026-11-20'],
+            ['backrooms', 'Backrooms', 'A therapist walks into an endless maze of empty rooms to find her missing patient.', 'Horror, Sci-Fi', 110, '2026-05-29'],
+            ['street-fighter', 'Street Fighter', 'In 1993, the world\'s best fighters are pulled into a tournament with a dangerous secret behind it.', 'Action', 119, '2026-10-16'],
+            ['scary-movie', 'Scary Movie', 'The old gang is hunted by a masked killer again, and no horror movie is safe from parody.', 'Comedy, Horror', 96, '2026-06-05'],
+            ['the-holy-mountain', 'The Holy Mountain', 'A thief follows a mysterious alchemist and seven powerful strangers on a journey to a sacred mountain in search of immortality.', 'Fantasy, Drama', 114, '1973-11-29'],
+            ['resident-evil', 'Resident Evil', 'An ordinary delivery run turns into one long night of survival in Raccoon City.', 'Horror', 95, '2026-09-18'],
+        ])->map(function ($m) {
+            $poster = "images/posters/{$m[0]}.jpg";
+
+            return Movie::create([
+                'title' => $m[1],
+                'description' => $m[2],
+                'genre' => $m[3],
+                'duration' => $m[4],
+                'release_date' => $m[5],
+                'poster' => file_exists(public_path($poster)) ? $poster : null,
+            ]);
+        });
 
         // Screenings for the next 7 days, 4 time slots per hall per day.
         $slots = ['12:00', '15:30', '18:45', '21:30'];

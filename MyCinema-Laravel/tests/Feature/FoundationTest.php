@@ -19,7 +19,7 @@ class FoundationTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(12, Movie::count());
+        $this->assertSame(10, Movie::count());
         $this->assertSame(2, Hall::count());
         $this->assertGreaterThan(0, Screening::upcoming()->count());
         $this->assertSame(3, Booking::count());
